@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Are you my Moto?</title>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        background: linear-gradient(to right, #ff758c, #ff7eb3);
+        color: white;
+        text-align: center;
+    }
+    .container {
+        background: rgba(0,0,0,0.5);
+        padding: 50px;
+        border-radius: 20px;
+        box-shadow: 0 0 30px rgba(0,0,0,0.4);
+    }
+    h1 {
+        font-size: 2.5em;
+        margin-bottom: 30px;
+    }
+    button {
+        padding: 15px 35px;
+        margin: 10px;
+        font-size: 1.2em;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: 0.3s;
+        background: #ffb6c1;
+        color: #333;
+        font-weight: bold;
+    }
+    button:hover {
+        background: #ff69b4;
+        color: white;
+    }
+    .hidden {
+        display: none;
+    }
+</style>
+</head>
+<body>
+
+<div class="container" id="questionScreen">
+    <h1>Are you my Moto?</h1>
+    <button onclick="chooseAnswer('yes')">Yes ❤️</button>
+    <button onclick="chooseAnswer('no')">No 😢</button>
+</div>
+
+<div class="container hidden" id="noScreen">
+    <h1>You don't love me 🥺</h1>
+</div>
+
+<div class="container hidden" id="yesScreen">
+    <h1>You love me, and I love you ❤️</h1>
+    <p>Every moment with you is a dream come true, my Moto 🌸</p>
+    <audio id="loveSong" controls autoplay>
+        <source src="https://www.example.com/your-love-song.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+</div>
+
+<script>
+function chooseAnswer(answer) {
+    document.getElementById('questionScreen').classList.add('hidden');
+    if(answer === 'yes') {
+        document.getElementById('yesScreen').classList.remove('hidden');
+        document.getElementById('loveSong').play();
+    } else {
+        document.getElementById('noScreen').classList.remove('hidden');
+    }
+}
+</script>
+
+</body>
+</html>
